@@ -1,3 +1,5 @@
+from urllib.parse import urlparse
+
 from .fetcher import getArticleText
 import ollama
 
@@ -46,21 +48,19 @@ def summarizeArticles(config, articles):
     """Render the selected articles into one document and summarize it."""
     client = ollama.Client(host=config.get('ollamaHost', config['ollamaBaseUrl']))
 
-    blocks = [
-        f'## {article.title}\nURL: {article.url}\n\n{getArticleText(article)}'
-        for article in articles
-    ]
     numArticles = len(articles)
     summaries = []
-    for i, block in enumerate(blocks, start=1):
-        print(f'Summarizing article: {i}/{numArticles}')
-        response = client.chat(
+    for i, article in enumerate(articles, start=1):
+        print(f'Summarizing Article {i}/{numArticles}')
+        header = f'{article.title}\nURL: {article.url}\nSource: {urlparse(article.url).netloc}\n\n'
+
+        summary = client.chat(
             model=config['summaryModel'],
             messages=[
                 {'role': 'system', 'content': config['summaryPrompt']},
-                {'role': 'user', 'content': block},
-            ],
-        )
-        summaries.append(response.message.content)
+                {'role': 'user', 'content': getArticleText(article)},
+            ]
+        ).message.content
+        summaries.append(header + summary)
 
     return '\n\n---\n\n'.join(summaries)
