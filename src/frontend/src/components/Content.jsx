@@ -14,6 +14,7 @@ export default function Content({ articleId }) {
 
   useEffect(() => {
     setTitles([]);
+    if (!articleId) return;
     fetch(`/api/articles/${articleId}`)
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);

@@ -22,6 +22,7 @@ export default function Article({ articleId }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!articleId) return;
     setLoading(true);
     setMarkdown('');
     fetch(`/api/articles/${articleId}`)
@@ -37,7 +38,7 @@ export default function Article({ articleId }) {
   return (
     <div className="article">
       <div className="article-header">
-        <h1>{formatDate(articleId)}</h1>
+        <h1>{articleId ? formatDate(articleId) : ''}</h1>
       </div>
 
       <div className="article-body">
