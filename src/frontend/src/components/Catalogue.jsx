@@ -1,0 +1,36 @@
+import React, { useState, useEffect } from 'react';
+
+export default function Catalogue() {
+  const [articles, setArticles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/articles')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => setArticles(data.articles))
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
+    <div className="catalogue">
+      <div className="catalogue-header">
+        <h2>NEWS CATALOGUE</h2>
+      </div>
+
+      <div className="catalogue-list">
+        {loading && <p>Loading…</p>}
+        {error && <p className="error">Error: {error}</p>}
+        {!loading && !error && articles.map(name => (
+          <p key={name} className="catalogue-item">{name}</p>
+        ))}
+      </div>
+
+      <div />
+    </div>
+  );
+}
