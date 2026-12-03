@@ -1,3 +1,12 @@
+# --- Stage 1: Build the React frontend ---
+FROM node:20-alpine AS frontend-build
+WORKDIR /build
+COPY src/frontend/package.json src/frontend/package-lock.json ./
+RUN npm ci
+COPY src/frontend/ ./
+RUN npm run build
+
+# --- Stage 2: Python application ---
 FROM python:3.11-slim
 
 # Set the working directory inside the container
@@ -18,20 +27,20 @@ COPY src/ ./src/
 # We copy a default config, but we'll override it with a volume in Compose
 COPY config.yaml .
 
-# Install the `news` wrapper on PATH so `docker exec news-agent news trigger` works
+COPY scripts/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY scripts/news /usr/local/bin/news
-RUN chmod +x /usr/local/bin/news
+RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/news
 
-# Create the data dir for the SQLite database and hand both it and the app
-# to our user. A bind mount at /data inherits this ownership on first use.
+# Copy the built frontend from the Node stage
+COPY --from=frontend-build /build/dist ./src/static
+
+# Create the data dir for the SQLite database
 RUN mkdir -p /data \
     && chown -R agentuser:agentuser /app /data
 
 # Expose the API + frontend port
 EXPOSE 8080
 
-# Switch to the non-privileged user
-USER agentuser
-
-# The command to run when the container starts
-ENTRYPOINT ["python", "-m", "src.main"]
+# Entrypoint fixes /data ownership (bind mount may be root-owned), then drops to agentuser
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["python", "-m", "src.backend.main"]
