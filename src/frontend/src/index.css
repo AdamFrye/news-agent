@@ -147,7 +147,7 @@ p {
 }
 
 .article-markdown h2 {
-  font-size: inherit;
+  font-size: 22px;
   letter-spacing: inherit;
   margin: 0 48px;
   font-weight: bold;
