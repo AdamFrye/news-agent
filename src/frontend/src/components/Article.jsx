@@ -20,13 +20,19 @@ export default function Article() {
 
   return (
     <div className="article">
-      {loading && <p>Loading…</p>}
-      {error && <p className="error">Error: {error}</p>}
-      {!loading && !error && (
-        <div className="article-markdown">
-          <ReactMarkdown remarkPlugins={[remarkBreaks]}>{markdown}</ReactMarkdown>
-        </div>
-      )}
+      <div className="article-header">
+        <h1>02 DECEMBER 2026</h1>
+      </div>
+
+      <div className="article-body">
+        {loading && <p>Loading…</p>}
+        {error && <p className="error">Error: {error}</p>}
+        {!loading && !error && (
+          <div className="article-markdown">
+            <ReactMarkdown remarkPlugins={[remarkBreaks]}>{markdown}</ReactMarkdown>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

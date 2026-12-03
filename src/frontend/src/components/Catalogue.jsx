@@ -19,7 +19,7 @@ export default function Catalogue() {
   return (
     <div className="catalogue">
       <div className="catalogue-header">
-        <h2>NEWS CATALOGUE</h2>
+        <h1>NEWS CATALOGUE</h1>
       </div>
 
       <div className="catalogue-list">
@@ -29,8 +29,6 @@ export default function Catalogue() {
           <p key={name} className="catalogue-item">{name}</p>
         ))}
       </div>
-
-      <div />
     </div>
   );
 }
