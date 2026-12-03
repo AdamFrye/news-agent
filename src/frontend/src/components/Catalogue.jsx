@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-export default function Catalogue() {
+export default function Catalogue({ onSelect }) {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -26,7 +26,13 @@ export default function Catalogue() {
         {loading && <p>Loading…</p>}
         {error && <p className="error">Error: {error}</p>}
         {!loading && !error && articles.map(name => (
-          <p key={name} className="catalogue-item">{name}</p>
+          <p
+            key={name}
+            className="catalogue-item"
+            onClick={() => onSelect(name)}
+          >
+            {name}
+          </p>
         ))}
       </div>
     </div>

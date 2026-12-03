@@ -8,13 +8,15 @@ function slugify(text) {
     .replace(/\s+/g, '-');
 }
 
-export default function Content() {
+export default function Content({ articleId }) {
   const [titles, setTitles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/api/articles/2026-12-02')
+    setLoading(true);
+    setError(null);
+    fetch(`/api/articles/${articleId}`)
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -28,7 +30,7 @@ export default function Content() {
       })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
-  }, []);
+  }, [articleId]);
 
   return (
     <div className="content">

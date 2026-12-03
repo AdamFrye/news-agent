@@ -10,21 +10,21 @@ function slugify(text) {
     .replace(/\s+/g, '-');
 }
 
-const ARTICLE_ID = '2026-12-02';
-
 function formatDate(dateStr) {
   const [year, month, day] = dateStr.split('-');
   const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
   return `${day} ${months[parseInt(month, 10) - 1]} ${year}`;
 }
 
-export default function Article() {
+export default function Article({ articleId }) {
   const [markdown, setMarkdown] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch(`/api/articles/${ARTICLE_ID}`)
+    setLoading(true);
+    setError(null);
+    fetch(`/api/articles/${articleId}`)
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -32,12 +32,12 @@ export default function Article() {
       .then(data => setMarkdown(data.markdown))
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
-  }, []);
+  }, [articleId]);
 
   return (
     <div className="article">
       <div className="article-header">
-        <h1>{formatDate(ARTICLE_ID)}</h1>
+        <h1>{formatDate(articleId)}</h1>
       </div>
 
       <div className="article-body">
