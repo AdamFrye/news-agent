@@ -131,6 +131,47 @@ p {
   border-bottom: none;
 }
 
+.catalogue-bottom {
+  display: flex;
+  border: 1px solid #000;
+  margin-top: 8px;
+}
+
+.status-jog {
+  flex: 1;
+  padding: 8px;
+  font-family: 'Garet';
+  text-align: center;
+}
+
+.status-jog p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 12px;
+}
+
+.status-jog-date {
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+.status-jog-time {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.settings-gear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-left: 1px solid #000;
+  cursor: pointer;
+}
+
+.settings-gear:hover {
+  background: var(--code-bg);
+}
 /* ---------- Article (Main Pane) ---------- */
 
 .article {
@@ -231,3 +272,5 @@ p {
   color: red;
 }
 
+/*---------- Status Jog --------*/
+.status-job {}
