@@ -2,6 +2,14 @@ import React, { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
 
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-');
+}
+
 export default function Article() {
   const [markdown, setMarkdown] = useState('');
   const [loading, setLoading] = useState(true);
@@ -29,7 +37,15 @@ export default function Article() {
         {error && <p className="error">Error: {error}</p>}
         {!loading && !error && (
           <div className="article-markdown">
-            <ReactMarkdown remarkPlugins={[remarkBreaks]}>{markdown}</ReactMarkdown>
+            <ReactMarkdown
+              remarkPlugins={[remarkBreaks]}
+              components={{
+                h2: ({ children }) => {
+                  const text = Array.isArray(children) ? children.join('') : children;
+                  return <h2 id={slugify(text)}>{children}</h2>;
+                },
+              }}
+            >{markdown}</ReactMarkdown>
           </div>
         )}
       </div>

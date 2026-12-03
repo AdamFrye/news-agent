@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from 'react';
 
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-');
+}
+
 export default function Content() {
   const [titles, setTitles] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,7 +40,16 @@ export default function Content() {
         {loading && <p>Loading…</p>}
         {error && <p className="error">Error: {error}</p>}
         {!loading && !error && titles.map(title => (
-          <p key={title} className="content-item">{title}</p>
+          <p
+            key={title}
+            className="content-item"
+            onClick={() => {
+              const el = document.getElementById(slugify(title));
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            {title}
+          </p>
         ))}
       </div>
     </div>
