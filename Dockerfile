@@ -27,6 +27,9 @@ RUN chmod +x /usr/local/bin/news
 RUN mkdir -p /data \
     && chown -R agentuser:agentuser /app /data
 
+# Expose the API + frontend port
+EXPOSE 8080
+
 # Switch to the non-privileged user
 USER agentuser
 
