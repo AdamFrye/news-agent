@@ -1,12 +1,12 @@
 @font-face {
   font-family: 'Vogue';
-  src: url('./fonts/Vogue-Regular.otf') format('opentype');
+  src: url('./assets/fonts/Vogue-Regular.otf') format('opentype');
   font-display: swap;
 }
 
 @font-face {
   font-family: Garet;
-  src: url('./fonts/Garet-Book.otf') format('opentype');
+  src: url('./assets/fonts/Garet-Book.otf') format('opentype');
   font-display: swap;
 }
 :root {
