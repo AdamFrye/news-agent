@@ -41,6 +41,8 @@ def publishSummary(config, summary):
 
     today = datetime.now().strftime('%Y-%m-%d')
     filename = f'{today}.md'
+    with open(os.path.join(workdir, filename), 'w') as file:
+        file.write(summary)
 
     repo.git.add(filename)
     if not repo.git.status('--porcelain'):
