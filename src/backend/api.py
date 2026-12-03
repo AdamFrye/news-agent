@@ -36,7 +36,7 @@ def get_article(name: str):
     if name not in catalog:
         raise HTTPException(status_code=404, detail=f"Article {name} not found")
 
-    markdown = ARTICLE_FILE.read_text()
+    markdown = (TEST_DIR / name).read_text()
     return {"name": name, "markdown": markdown}
 
 
