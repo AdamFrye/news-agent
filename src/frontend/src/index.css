@@ -111,6 +111,12 @@ p {
   overflow-y: auto;
   border: 1px solid #000;
   padding: 4px 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.catalogue-list::-webkit-scrollbar {
+  display: none;
 }
 
 .catalogue-item {
@@ -119,6 +125,10 @@ p {
   font-family: 'Garet';
   border-bottom: 1px solid #000;
   cursor: pointer;
+}
+
+.catalogue-item:last-child {
+  border-bottom: none;
 }
 
 /* ---------- Article (Main Pane) ---------- */
@@ -173,9 +183,46 @@ p {
 
 /* ---------- Content (Right Pane) ---------- */
 
+/* ---------- Content (Right Pane) ---------- */
+
 .content {
   flex: 1;
-  padding: 16px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-header {
+  border-bottom: 1px solid #000;
+  margin: 0 -12px 12px -12px;
+  padding: 0 12px;
+}
+
+.content-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid #000;
+  padding: 4px 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.content-list::-webkit-scrollbar {
+  display: none;
+}
+
+.content-item {
+  margin: 0 -8px;
+  padding: 6px 8px;
+  font-family: 'Garet';
+  border-bottom: 1px solid #000;
+  cursor: pointer;
+}
+
+.content-item:last-child {
+  border-bottom: none;
 }
 
 /* ---------- Utility ---------- */

@@ -1,10 +1,40 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function Content() {
+  const [titles, setTitles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch('/api/articles/2026-12-02')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        const lines = data.markdown.split('\n');
+        const headings = lines
+          .filter(line => line.startsWith('## '))
+          .map(line => line.replace(/^## /, '').trim());
+        setTitles(headings);
+      })
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <div className="content">
-      <h1>Content</h1>
-      <p>Article 1</p>
+      <div className="content-header">
+        <h1>CONTENT</h1>
+      </div>
+
+      <div className="content-list">
+        {loading && <p>Loading…</p>}
+        {error && <p className="error">Error: {error}</p>}
+        {!loading && !error && titles.map(title => (
+          <p key={title} className="content-item">{title}</p>
+        ))}
+      </div>
     </div>
   );
 }
