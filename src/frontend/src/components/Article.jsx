@@ -20,18 +20,17 @@ function formatDate(dateStr) {
 export default function Article({ articleId }) {
   const [markdown, setMarkdown] = useState('');
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
     setLoading(true);
-    setError(null);
+    setMarkdown('');
     fetch(`/api/articles/${articleId}`)
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then(data => setMarkdown(data.markdown))
-      .catch(err => setError(err.message))
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, [articleId]);
 
@@ -42,9 +41,7 @@ export default function Article({ articleId }) {
       </div>
 
       <div className="article-body">
-        {loading && <p>Loading…</p>}
-        {error && <p className="error">Error: {error}</p>}
-        {!loading && !error && (
+        {!loading && markdown && (
           <div className="article-markdown">
             <ReactMarkdown
               remarkPlugins={[remarkBreaks]}

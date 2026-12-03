@@ -41,6 +41,15 @@
   margin-bottom: -1px;
 }
 
+.catalogue-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: 'Garet';
+  color: var(--text-b);
+  margin: 0;
+}
 .catalogue-bottom {
   display: flex;
   border: 1px solid #000;

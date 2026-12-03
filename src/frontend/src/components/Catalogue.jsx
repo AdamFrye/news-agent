@@ -28,7 +28,10 @@ export default function Catalogue({ onSelect }) {
       <div className="catalogue-list">
         {loading && <p>Loading…</p>}
         {error && <p className="error">Error: {error}</p>}
-        {!loading && !error && articles.map(name => (
+        {!loading && !error && articles.length === 0 && (
+          <p className="catalogue-empty">No Articles yet Summarized</p>
+        )}
+        {!loading && !error && articles.length > 0 && articles.map(name => (
           <p
             key={name}
             className="catalogue-item"

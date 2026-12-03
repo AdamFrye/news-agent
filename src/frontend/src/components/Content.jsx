@@ -11,12 +11,9 @@ function slugify(text) {
 
 export default function Content({ articleId }) {
   const [titles, setTitles] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
-    setLoading(true);
-    setError(null);
+    setTitles([]);
     fetch(`/api/articles/${articleId}`)
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -29,8 +26,7 @@ export default function Content({ articleId }) {
           .map(line => line.replace(/^## /, '').trim());
         setTitles(headings);
       })
-      .catch(err => setError(err.message))
-      .finally(() => setLoading(false));
+      .catch(() => {});
   }, [articleId]);
 
   return (
@@ -40,9 +36,7 @@ export default function Content({ articleId }) {
       </div>
 
       <div className="content-list">
-        {loading && <p>Loading…</p>}
-        {error && <p className="error">Error: {error}</p>}
-        {!loading && !error && titles.map(title => (
+        {titles.map(title => (
           <p
             key={title}
             className="content-item"
