@@ -72,6 +72,16 @@ Returns the markdown content of a single article.
 
 ---
 
+## Running the API
+
+```bash
+# start
+.venv/bin/python -m src.backend.api
+
+# stop (Ctrl+C, or by port if backgrounded)
+kill $(lsof -t -i:8000)
+```
+
 ## Frontend Integration Notes
 
 - The frontend is served from the same origin (FastAPI static file serving or a reverse proxy), so relative paths like `/api/articles` work without CORS.
