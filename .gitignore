@@ -2,3 +2,6 @@
 .venv
 config.yaml
 summaries
+node_modules/
+dist/
+.pi/
