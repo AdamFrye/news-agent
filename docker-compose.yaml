@@ -5,5 +5,5 @@ services:
     env_file: .env
     restart: unless-stopped
     volumes:
-    - ./data/news:/data/news
+    - ./data:/data
     - ./config.yaml:/app/config.yaml

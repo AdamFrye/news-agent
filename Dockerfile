@@ -6,10 +6,6 @@ WORKDIR /app
 # Stream stdout/stderr straight to docker logs instead of buffering it
 ENV PYTHONUNBUFFERED=1
 
-# git is required at runtime — gitpython shells out to the git binary
-RUN apt-get update && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
-
 # Create a non-privileged user to run the app
 RUN adduser --disabled-password --gecos "" agentuser
 
@@ -26,9 +22,9 @@ COPY config.yaml .
 COPY scripts/news /usr/local/bin/news
 RUN chmod +x /usr/local/bin/news
 
-# Create the news repo working dir and hand both it and the app to our user.
-# A named volume mounted at /data/news inherits this ownership on first use.
-RUN mkdir -p /data/news \
+# Create the data dir for the SQLite database and hand both it and the app
+# to our user. A bind mount at /data inherits this ownership on first use.
+RUN mkdir -p /data \
     && chown -R agentuser:agentuser /app /data
 
 # Switch to the non-privileged user

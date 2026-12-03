@@ -26,5 +26,5 @@ def runService(config):
         print('No summary produced; nothing to push.')
         return
 
-    publishSummary(config, summary)
+    publishSummary(summary)
     print(f'Summarized and pushed in {datetime.now() - start}')

@@ -1,52 +1,70 @@
 import os
+import sqlite3
 from datetime import datetime
 
-from git import Repo
-
-# Fixed in-container working copy of the news repo. Mount a volume here to
-# persist it across restarts; otherwise it lives for the container's lifetime.
-NEWS_REPO_PATH = '/data/news'
+DB_PATH = os.environ.get('NEWS_DB_PATH', '/data/news.db')
 
 
-def syncRepo(config):
-    """Ensure the news repo working copy exists and is up to date.
-
-    On first run the mounted volume is empty, so we clone into it. On every
-    later run (including after a container restart) the clone already lives on
-    the volume, so we just pull to avoid diverging from the remote.
-    """
-    pat = os.environ.get('GITHUB_PERSONAL_ACCESS_TOKEN')
-    authenticatedUrl = config['gitHubNewsRepoUrl'].replace(
-        'https://', f'https://{pat}@',
+def _getConn():
+    """Return a connection with WAL mode for safe concurrent reads."""
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute('PRAGMA journal_mode=WAL')
+    conn.execute(
+        'CREATE TABLE IF NOT EXISTS summaries (' 
+        '  id INTEGER PRIMARY KEY AUTOINCREMENT, '
+        '  date TEXT NOT NULL UNIQUE, '
+        '  content TEXT NOT NULL, '
+        '  created_at TEXT NOT NULL DEFAULT (datetime(\'now\')) '
+        ')'
     )
-    workdir = NEWS_REPO_PATH
-
-    if os.path.isdir(os.path.join(workdir, '.git')):
-        repo = Repo(workdir)
-        repo.remotes.origin.set_url(authenticatedUrl)
-        repo.remotes.origin.pull()
-    else:
-        os.makedirs(workdir, exist_ok=True)
-        repo = Repo.clone_from(authenticatedUrl, workdir)
-
-    # a fresh container has no git identity — set one so commits succeed
-    repo.git.config('user.email', 'agent@news-agent')
-    repo.git.config('user.name', 'News Agent')
-    return repo, workdir
+    conn.commit()
+    return conn
 
 
-def publishSummary(config, summary):
-    """Write the summary into the synced repo, then commit and push it."""
-    repo, workdir = syncRepo(config)
+def publishSummary(summary):
+    """Persist today's summary into the SQLite database.
 
+    Upserts on the date column so re-running on the same day overwrites
+    the previous entry rather than duplicating it.
+    """
     today = datetime.now().strftime('%Y-%m-%d')
-    filename = f'{today}.md'
-    with open(os.path.join(workdir, filename), 'w') as file:
-        file.write(summary)
+    conn = _getConn()
+    try:
+        conn.execute(
+            'INSERT INTO summaries (date, content) VALUES (?, ?) '
+            'ON CONFLICT(date) DO UPDATE SET content=excluded.content, '
+            'created_at=datetime(\'now\')',
+            (today, summary),
+        )
+        conn.commit()
+        print(f'Summary for {today} saved to {DB_PATH}')
+    finally:
+        conn.close()
 
-    repo.git.add(filename)
-    if not repo.git.status('--porcelain'):
-        print(f'{filename} unchanged; nothing to commit.')
-        return
-    repo.git.commit('-m', f'News summary {today}')
-    repo.git.push('origin', 'HEAD')
+
+def listSummaries(limit=30):
+    """Return the most recent summaries (newest first)."""
+    conn = _getConn()
+    try:
+        rows = conn.execute(
+            'SELECT date FROM summaries '
+            'ORDER BY date DESC LIMIT ?',
+            (limit,),
+        ).fetchall()
+    finally:
+        conn.close()
+    return [r[0] for r in rows]
+
+
+def getSummary(date):
+    """Return the summary content for a given date, or None if not found."""
+    conn = _getConn()
+    try:
+        row = conn.execute(
+            'SELECT content FROM summaries '
+            'WHERE date=?',
+            (date,),
+        ).fetchone()
+    finally:
+        conn.close()
+    return row[0] if row else None
