@@ -1,3 +1,14 @@
+@font-face {
+  font-family: 'Vogue';
+  src: url('./fonts/Vogue-Regular.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Garet;
+  src: url('./fonts/Garet-Book.otf') format('opentype');
+  font-display: swap;
+}
 :root {
   --text: #25212b;
   --text-h: #08060d;
@@ -53,7 +64,8 @@ h2 {
 }
 
 h1 {
-  font-size: 24px;
+  font-family: 'Vogue', var(--heading);
+    font-size: 28px;
   line-height: 118%;
   letter-spacing: 3px;
   margin: 0 0 8px;
@@ -104,6 +116,7 @@ p {
 .catalogue-item {
   margin: 0 -8px;
   padding: 6px 8px;
+  font-family: 'Garet';
   border-bottom: 1px solid #000;
   cursor: pointer;
 }
@@ -170,3 +183,4 @@ p {
 .error {
   color: red;
 }
+
