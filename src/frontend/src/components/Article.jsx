@@ -38,7 +38,7 @@ export default function Article({ articleId }) {
   return (
     <div className="article">
       <div className="article-header">
-        <h1>{articleId ? formatDate(articleId) : ''}</h1>
+        <h1>{articleId ? formatDate(articleId) : ' ​ '}</h1>
       </div>
 
       <div className="article-body">
