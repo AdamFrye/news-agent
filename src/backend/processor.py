@@ -52,7 +52,7 @@ def summarizeArticles(config, articles):
     summaries = []
     for i, article in enumerate(articles, start=1):
         print(f'Summarizing Article {i}/{numArticles}')
-        header = f'{article.title}\nURL: {article.url}\nSource: {urlparse(article.url).netloc}\n\n'
+        header = f'## {article.title}\nURL: {article.url}\nSource: {urlparse(article.url).netloc}\n\n'
 
         summary = client.chat(
             model=config['summaryModel'],
