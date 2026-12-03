@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import './StatusJog.css';
 
 function useClock() {
   const [now, setNow] = useState(new Date());

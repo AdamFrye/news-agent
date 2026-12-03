@@ -1,0 +1,61 @@
+/* ---------- Catalogue (Sidebar) ---------- */
+
+.catalogue {
+  width: 20%;
+  border-right: 1px solid #000;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.catalogue-header {
+  border-bottom: 1px solid #000;
+  margin: 0 -12px 12px -12px;
+  padding: 0 12px;
+}
+
+.catalogue-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid #000;
+  padding: 0px 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.catalogue-list::-webkit-scrollbar {
+  display: none;
+}
+
+.catalogue-item {
+  margin: 0 -8px;
+  padding: 6px 8px;
+  font-family: 'Garet';
+  border-bottom: 1px solid #000;
+  cursor: pointer;
+}
+
+.catalogue-item:last-child {
+  margin-bottom: -1px;
+}
+
+.catalogue-bottom {
+  display: flex;
+  border: 1px solid #000;
+  margin-top: 8px;
+}
+
+.settings-gear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-left: 1px solid #000;
+  cursor: pointer;
+}
+
+.settings-gear:hover {
+  background: var(--code-bg);
+}

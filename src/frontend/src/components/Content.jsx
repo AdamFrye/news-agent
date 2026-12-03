@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import './Content.css';
 
 function slugify(text) {
   return text

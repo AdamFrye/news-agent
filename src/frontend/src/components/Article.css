@@ -1,0 +1,49 @@
+/* ---------- Article (Main Pane) ---------- */
+
+.article {
+  width: 68%;
+  border-right: 1px solid #000;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.article-header {
+  border-bottom: 1px solid #000;
+  margin: 0 -12px 12px -12px;
+  padding: 0 12px;
+}
+
+.article-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.article-markdown {
+  line-height: 1.6;
+}
+
+.article-markdown hr {
+  margin: 24px 0;
+  border: none;
+  border-top: 1px solid #000;
+}
+
+.article-markdown p {
+  margin: 48px;
+}
+
+.article-markdown h2 {
+  font-size: 22px;
+  letter-spacing: inherit;
+  margin: 0 48px;
+  font-weight: bold;
+  color: inherit;
+}
+
+.article-markdown h2+p {
+  margin-top: 4px;
+}

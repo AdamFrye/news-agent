@@ -1,0 +1,22 @@
+.status-jog {
+  flex: 1;
+  padding: 8px;
+  font-family: 'Garet';
+  text-align: center;
+}
+
+.status-jog p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 12px;
+}
+
+.status-jog-date {
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+.status-jog-time {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
